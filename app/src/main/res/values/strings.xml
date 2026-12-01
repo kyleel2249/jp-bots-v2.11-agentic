@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Scalper Bot</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_market">Market</string>
+    <string name="nav_trade">Trade</string>
+    <string name="nav_assets">Assets</string>
+    <string name="connect_api">Connect API</string>
+    <string name="total_asset_value">Total asset value</string>
+    <string name="active_scalping_pairs">Active Scalping Pairs</string>
+    <string name="specialized_bots">Specialized Scalper Bots</string>
+    <string name="structure_agents">Structure, Regime &amp; Risk Agents</string>
+    <string name="capital_protection">Capital protection active</string>
+    <string name="api_key">API Key</string>
+    <string name="api_secret">API Secret</string>
+    <string name="passphrase">Passphrase</string>
+    <string name="channel_alerts_name">Trading Alerts</string>
+    <string name="channel_alerts_desc">Position, risk and execution alerts from your scalper bots</string>
+</resources>

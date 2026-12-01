@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_black">#0D0E10</color>
+    <color name="card_dark">#1A1B1E</color>
+    <color name="surface_pill">#25272C</color>
+    <color name="bull_cyan">#00C087</color>
+    <color name="bear_red">#F6465D</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#848E9C</color>
+    <color name="ic_launcher_background">#0D0E10</color>
+</resources>

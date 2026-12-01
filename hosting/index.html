@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scalper Bot — Bots, markets and risk in one terminal</title>
+  <meta name="description" content="Scalper Bot: 16 specialised scalper bots and 8 structure, regime and risk agents across Bybit, Bitget and MT5." />
+  <style>
+    :root{
+      --bg:#0D0E10; --card:#1A1B1E; --pill:#25272C;
+      --bull:#00C087; --bear:#F6465D; --text:#FFFFFF; --muted:#848E9C;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+    header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(13,14,16,.82);border-bottom:1px solid #222429}
+    nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+    .dot{width:10px;height:10px;border-radius:3px;background:var(--bull);box-shadow:0 0 14px var(--bull)}
+    nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:22px}
+    nav a:hover{color:#fff}
+    .hero{padding:88px 0 64px;position:relative}
+    .hero:before{content:"";position:absolute;inset:-120px 0 auto 0;height:420px;background:radial-gradient(60% 60% at 50% 0%,rgba(0,192,135,.14),transparent 70%);pointer-events:none}
+    .tag{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid #25272C;color:var(--muted);font-size:12px;padding:7px 13px;border-radius:999px;margin-bottom:22px}
+    h1{font-size:clamp(34px,6vw,62px);line-height:1.06;letter-spacing:-.035em;font-weight:800;max-width:16ch}
+    h1 em{font-style:normal;color:var(--bull)}
+    .sub{color:var(--muted);font-size:17px;max-width:56ch;margin-top:22px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .btn{padding:14px 24px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:.18s}
+    .btn-p{background:#fff;color:var(--bg)}
+    .btn-p:hover{transform:translateY(-1px)}
+    .btn-s{border-color:#2c2f36;color:#fff}
+    .btn-s:hover{background:var(--card)}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:66px}
+    .stat{background:var(--card);border:1px solid #222429;border-radius:14px;padding:18px}
+    .stat b{display:block;font-size:26px;letter-spacing:-.02em}
+    .stat span{color:var(--muted);font-size:12px}
+    section{padding:64px 0}
+    h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.025em;margin-bottom:12px}
+    .lead{color:var(--muted);max-width:60ch;margin-bottom:34px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+    .card{background:var(--card);border:1px solid #222429;border-radius:16px;padding:22px}
+    .card h3{font-size:16px;margin-bottom:8px}
+    .card p{color:var(--muted);font-size:14px}
+    .card .k{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--bull);margin-bottom:12px;display:block}
+    .pill{display:inline-block;background:var(--pill);color:var(--muted);font-size:11px;padding:4px 9px;border-radius:6px;margin:0 5px 5px 0}
+    footer{border-top:1px solid #222429;padding:34px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    .warn{margin-top:14px;color:#6d7684;font-size:12px;max-width:70ch}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand"><span class="dot"></span> Scalper Bot</div>
+        <div>
+          <a href="#bots">Bots</a>
+          <a href="#agents">Agents</a>
+          <a href="#venues">Venues</a>
+          <a href="#stack">Stack</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <span class="tag"><span class="dot" style="width:6px;height:6px"></span> v2.11 · Firebase + Cloudflare edge</span>
+      <h1>Sixteen scalper bots. Eight risk agents. <em>One terminal.</em></h1>
+      <p class="sub">A multi-venue trading terminal for Bybit, Bitget and MT5 that runs an autonomous one-pair-at-a-time scalper with capital protection, weekend guards and a daily drawdown circuit-breaker.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="#bots">Explore the squads</a>
+        <a class="btn btn-s" href="#stack">See the architecture</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>28</b><span>Strategy &amp; indicator modules</span></div>
+        <div class="stat"><b>16</b><span>Specialised scalper bots</span></div>
+        <div class="stat"><b>8</b><span>Structure &amp; risk agents</span></div>
+        <div class="stat"><b>3</b><span>Connected venues</span></div>
+      </div>
+    </section>
+
+    <section id="bots">
+      <h2>Specialised scalper bots</h2>
+      <p class="lead">Each bot owns one edge and refuses trades outside it. A shared cost filter rejects anything whose spread and fees destroy the expected move.</p>
+      <div class="grid">
+        <div class="card"><span class="k">Microstructure</span><h3>Nyx</h3><p>L2 order-book depth imbalance and tick-to-tick tape pressure.</p></div>
+        <div class="card"><span class="k">Liquidity</span><h3>Vega</h3><p>Equal-high and equal-low sweeps, stop-hunts and post-sweep reversals.</p></div>
+        <div class="card"><span class="k">Structure</span><h3>Cipher</h3><p>BOS, CHoCH, MSS, order blocks and three-candle fair value gaps.</p></div>
+        <div class="card"><span class="k">Execution</span><h3>Razor</h3><p>Spread guard, taker/maker fee optimisation and slippage filtering.</p></div>
+        <div class="card"><span class="k">Momentum</span><h3>Pulse</h3><p>RVOL spikes, displacement candles and MACD/RSI expansion.</p></div>
+        <div class="card"><span class="k">Exhaustion</span><h3>Wraith</h3><p>Absorption walls, volume climax and RSI/StochRSI divergence.</p></div>
+        <div class="card"><span class="k">Breakout</span><h3>Vector</h3><p>Range breaks, retests of broken levels and ATR expansion.</p></div>
+        <div class="card"><span class="k">Mean reversion</span><h3>Shade</h3><p>VWAP and Bollinger reversion in balanced regimes.</p></div>
+      </div>
+    </section>
+
+    <section id="agents">
+      <h2>Structure, regime &amp; risk agents</h2>
+      <p class="lead">The agents sit above the bots. They can veto any signal, and every trade needs their approval before a venue is touched.</p>
+      <div class="grid">
+        <div class="card"><h3>Atlas</h3><p>Multi-timeframe structure alignment across 1m, 5m and 15m.</p></div>
+        <div class="card"><h3>Lyra</h3><p>Session opening-range breakout and reclaim scalps.</p></div>
+        <div class="card"><h3>Kestrel</h3><p>EMA trend continuation anchored to intraday VWAP.</p></div>
+        <div class="card"><h3>Morpheus</h3><p>Counter-trend reversals at RSI and StochRSI extremes.</p></div>
+        <div class="card"><h3>Oracle</h3><p>Economic calendar risk filter and news-volatility guard.</p></div>
+        <div class="card"><h3>Titan</h3><p>Position sizing, open-slot limits and daily drawdown breaker.</p></div>
+        <div class="card"><h3>Solstice</h3><p>Regime suitability: trend vs range vs high-volatility chop.</p></div>
+        <div class="card"><h3>Meridian</h3><p>Cross-market confirmation across correlated pairs and metals.</p></div>
+      </div>
+    </section>
+
+    <section id="venues">
+      <h2>Venues</h2>
+      <p class="lead">Credentials are signed on-device and sealed in the Android Keystore. Secrets are never written to Firestore.</p>
+      <div class="grid">
+        <div class="card"><h3>Bybit v5</h3><p>Unified trading API with HMAC-SHA256 request signing for linear perpetuals.</p><span class="pill">Perps</span><span class="pill">Spot</span></div>
+        <div class="card"><h3>Bitget v2</h3><p>USDT-M futures with signed headers and passphrase authentication.</p><span class="pill">Perps</span></div>
+        <div class="card"><h3>MT5 bridge</h3><p>HTTP bridge beside the MetaTrader terminal for forex, indices and metals.</p><span class="pill">Forex</span><span class="pill">Metals</span><span class="pill">Indices</span></div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2>Architecture</h2>
+      <p class="lead">Firestore holds user state behind strict per-user rules, Cloud Functions fire push alerts and risk halts, and a Cloudflare Worker caches market data at the edge.</p>
+      <div class="grid">
+        <div class="card"><span class="k">Client</span><h3>Jetpack Compose</h3><p>Home, Market, Trade and Assets tabs with an animated candle canvas and oscillator panes.</p></div>
+        <div class="card"><span class="k">Data</span><h3>Cloud Firestore</h3><p>Positions, orders, trade log and bot settings under <code>users/{{uid}}</code> with write-only credentials.</p></div>
+        <div class="card"><span class="k">Server</span><h3>Cloud Functions</h3><p>Push on position open and close, plus a daily loss circuit-breaker per user.</p></div>
+        <div class="card"><span class="k">Edge</span><h3>Cloudflare Worker</h3><p>Cached ticker fan-out across Bybit and Bitget, plus the alert webhook.</p></div>
+      </div>
+      <p class="warn">Trading involves substantial risk of loss. Nothing here is financial advice. Run every strategy on a demo account before committing capital.</p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
+      <span>Scalper Bot v2.11</span>
+      <span>Bybit · Bitget · MT5</span>
+    </div>
+  </footer>
+</body>
+</html>

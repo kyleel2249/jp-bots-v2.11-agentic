@@ -1,0 +1,25 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Cloudflare
+/cloudflare/node_modules/
+/cloudflare/.wrangler/
+/cloudflare/dist/
+
+# Secrets that must never be committed
+*-service-account.json
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc

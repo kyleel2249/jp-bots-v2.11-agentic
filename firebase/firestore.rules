@@ -1,0 +1,46 @@
+# Scalper Bot — Firebase project configuration
+# Rules and indexes for Cloud Firestore.
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Every user-scoped document lives under users/{uid}/...
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      // Exchange API credentials. Write-only from the client: the secret is
+      // never readable back out once stored. Reads are denied; the client keeps
+      // the live key in Android EncryptedSharedPreferences instead.
+      match /exchangeCredentials/{venueId} {
+        allow create, update, delete: if isOwner(uid);
+        allow read: if false;
+      }
+
+      // Positions, orders, trade log, watchlists, bot settings, risk state
+      match /{collection}/{docId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // Server-written collections. Clients may read their own slice, never write.
+    match /serverEvents/{eventId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /marketSnapshots/{symbol} {
+      allow read: if isSignedIn();
+      allow write: if false;
+    }
+  }
+}

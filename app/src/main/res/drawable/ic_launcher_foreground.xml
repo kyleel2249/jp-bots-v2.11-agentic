@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Candlestick glyph: bullish green + bearish red bars on the terminal black field -->
+    <path
+        android:fillColor="#00C087"
+        android:pathData="M34,40 h6 v6 h-6 z" />
+    <path
+        android:fillColor="#00C087"
+        android:pathData="M36.4,33 h1.2 v34 h-1.2 z" />
+    <path
+        android:fillColor="#F6465D"
+        android:pathData="M48,52 h6 v6 h-6 z" />
+    <path
+        android:fillColor="#F6465D"
+        android:pathData="M50.4,45 h1.2 v29 h-1.2 z" />
+    <path
+        android:fillColor="#00C087"
+        android:pathData="M62,44 h6 v12 h-6 z" />
+    <path
+        android:fillColor="#00C087"
+        android:pathData="M64.4,36 h1.2 v34 h-1.2 z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,74 l14,-9 l10,4 l14,-11"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2"
+        android:fillAlpha="0" />
+</vector>
